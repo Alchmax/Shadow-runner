@@ -1,77 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
     <head>
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    
-    <title>Shadow Clone Runner | Neon Physics Arcade</title>
-    <meta name="title" content="Shadow Clone Runner | Neon Physics Arcade">
-    <meta name="description" content="Master the art of parallel movement. Control two units across mirrored dimensions in this high-speed, neon-infused physics runner. Survive the sectors, sync your clones, and break the high score.">
-    <meta name="keywords" content="shadow clone runner, physics game, neon arcade, matter.js game, mirror movement, browser game">
-    <meta name="author" content="Your Name/Studio">
 
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://neonshadowrun.netlify.app/">
-    <meta property="og:title" content="Shadow Clone Runner | Neon Physics Arcade">
-    <meta property="og:description" content="Synchronize your movements in a dual-lane dimension. Can you survive the neon chaos?">
-    <meta property="og:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHQEqidUONHJWaB3wfZXeUNRdWoA06zQrRwQ&s">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://neonshadowrun.netlify.app/">
-    <meta property="twitter:title" content="Shadow Clone Runner | Neon Physics Arcade">
-    <meta property="twitter:description" content="Synchronize your movements in a dual-lane dimension. Can you survive the neon chaos?">
-    <meta property="twitter:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHQEqidUONHJWaB3wfZXeUNRdWoA06zQrRwQ&s">
+        <title>Shadow Clone Runner | Neon Physics Arcade</title>
+        <meta name="title" content="Shadow Clone Runner | Neon Physics Arcade">
+        <meta name="description"
+            content="Master the art of parallel movement. Control two units across mirrored dimensions in this high-speed, neon-infused physics runner. Survive the sectors, sync your clones, and break the high score.">
+        <meta name="keywords"
+            content="shadow clone runner, physics game, neon arcade, matter.js game, mirror movement, browser game">
+        <meta name="author" content="Your Name/Studio">
 
-    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHQEqidUONHJWaB3wfZXeUNRdWoA06zQrRwQ&s">
-    <link rel="apple-touch-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHQEqidUONHJWaB3wfZXeUNRdWoA06zQrRwQ&s">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://neonshadowrun.netlify.app/">
+        <meta property="og:title" content="Shadow Clone Runner | Neon Physics Arcade">
+        <meta property="og:description"
+            content="Synchronize your movements in a dual-lane dimension. Can you survive the neon chaos?">
+        <meta property="og:image"
+            content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHQEqidUONHJWaB3wfZXeUNRdWoA06zQrRwQ&s">
+
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:url" content="https://neonshadowrun.netlify.app/">
+        <meta property="twitter:title" content="Shadow Clone Runner | Neon Physics Arcade">
+        <meta property="twitter:description"
+            content="Synchronize your movements in a dual-lane dimension. Can you survive the neon chaos?">
+        <meta property="twitter:image"
+            content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHQEqidUONHJWaB3wfZXeUNRdWoA06zQrRwQ&s">
+
+        <link rel="icon" type="image/png"
+            href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHQEqidUONHJWaB3wfZXeUNRdWoA06zQrRwQ&s">
+        <link rel="apple-touch-icon"
+            href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHQEqidUONHJWaB3wfZXeUNRdWoA06zQrRwQ&s">
+
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    </head>
 
     <link rel="stylesheet" href="style.css">
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 </head>
-    
-    <link rel="stylesheet" href="style.css">
-    
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-</head>
+
 <body>
 
     <div id="game-container">
         <canvas id="gameCanvas"></canvas>
-        
+
         <div id="ui-layer">
-            
+
             <div id="menu-main" class="screen">
                 <header>
                     <h1 class="neon-text">SHADOW CLONE</h1>
                     <h2 class="neon-text-purple">RUNNER</h2>
                 </header>
-                
+                <div class="dev-tag">
+                        Developed by <a href="https://nakshhh.netlify.app" target="_blank">Nakshatra Roy</a>
+                    </div>
                 <div class="menu-content">
                     <div class="difficulty-section">
                         <p class="label">SELECT DIFFICULTY</p>
                         <div class="difficulty-select">
                             <button id="btn-easy" class="diff-btn" onclick="game.setDifficulty('easy')">EASY</button>
-                            <button id="btn-medium" class="diff-btn active" onclick="game.setDifficulty('medium')">MEDIUM</button>
+                            <button id="btn-medium" class="diff-btn active"
+                                onclick="game.setDifficulty('medium')">MEDIUM</button>
                             <button id="btn-hard" class="diff-btn" onclick="game.setDifficulty('hard')">HARD</button>
                         </div>
                     </div>
 
                     <div class="action-section">
                         <button class="primary-btn" onclick="ui.showScreen('menu-levels')">START MISSION</button>
-                        <button class="secondary-btn" onclick="ui.showScreen('menu-instructions')">TRAINING / MANUAL</button>
+                        <button class="secondary-btn" onclick="ui.showScreen('menu-instructions')">TRAINING /
+                            MANUAL</button>
                     </div>
+                    
                 </div>
             </div>
 
             <div id="menu-levels" class="screen hidden">
                 <h2 class="neon-text">CHOOSE SECTOR</h2>
                 <div id="level-grid">
-                    </div>
+                </div>
                 <button class="back-btn" onclick="ui.showScreen('menu-main')">RETURN TO HQ</button>
             </div>
 
@@ -85,7 +101,8 @@
                         <span class="key-color-purple">PURPLE CLONE:</span> Mirrors your movement horizontally.
                     </div>
                     <div class="instruction-item danger">
-                        <span class="key-color-red">DANGER:</span> If either unit hits a red obstacle, the simulation fails.
+                        <span class="key-color-red">DANGER:</span> If either unit hits a red obstacle, the simulation
+                        fails.
                     </div>
                     <hr class="neon-hr">
                     <div class="controls-guide">
@@ -116,7 +133,8 @@
                     <p id="overlay-msg">Simulation suspended. Awaiting command.</p>
                     <div class="overlay-buttons">
                         <button id="btn-resume" class="primary-btn" onclick="game.resume()">RESUME</button>
-                        <button id="btn-restart" class="primary-btn hidden" onclick="game.restartLevel()">REINITIALIZE</button>
+                        <button id="btn-restart" class="primary-btn hidden"
+                            onclick="game.restartLevel()">REINITIALIZE</button>
                         <button class="secondary-btn" onclick="game.exitToMenu()">ABORT MISSION</button>
                     </div>
                 </div>
@@ -137,18 +155,19 @@
     <script src="audio.js"></script>
 
     <script src="physics.js"></script>
-    
+
     <script src="player.js"></script>
-    
+
     <script src="shadow.js"></script>
-    
+
     <script src="levelManager.js"></script>
-    
+
     <script src="ui.js"></script>
-    
+
     <script src="game.js"></script>
-    
+
     <script src="main.js"></script>
 
 </body>
+
 </html>

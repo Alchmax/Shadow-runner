@@ -299,3 +299,30 @@ button.active {
     box-shadow: 0 0 10px var(--neon-blue);
     transition: width 0.1s linear;
 }
+
+.dev-tag {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    pointer-events: auto; /* Ensures the link is clickable */
+    z-index: 100;
+}
+
+.dev-tag a {
+    color: var(--neon-blue);
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.dev-tag a:hover {
+    color: #fff;
+    text-shadow: 0 0 15px var(--neon-blue), 0 0 25px var(--neon-blue);
+    letter-spacing: 2px;
+}

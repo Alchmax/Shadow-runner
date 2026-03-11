@@ -1,0 +1,301 @@
+/* --- CSS VARIABLES & THEME --- */
+:root {
+    --neon-blue: #00f2ff;
+    --neon-purple: #bc13fe;
+    --neon-red: #ff003c;
+    --bg-dark: #050507;
+    --grid-color: rgba(0, 242, 255, 0.1);
+    --ui-panel-bg: rgba(5, 5, 7, 0.95);
+}
+
+/* --- RESET & BASE STYLES --- */
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    /* Prevents scrolling during gameplay */
+    user-select: none;
+    /* Prevents text selection during clicks */
+}
+
+/* --- GAME CONTAINER --- */
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- CANVAS --- */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    z-index: 1;
+    /* Lowest layer */
+}
+
+/* --- UI LAYER WRAPPER --- */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    /* Important: Allows physics clicks through to canvas */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- COMMON SCREEN STYLES --- */
+.screen {
+    pointer-events: auto;
+    /* Re-enable clicking for buttons */
+    background: var(--ui-panel-bg);
+    border: 2px solid var(--neon-blue);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    min-width: 320px;
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.2), inset 0 0 15px rgba(0, 242, 255, 0.1);
+    max-width: 90%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- TEXT STYLES --- */
+h1 {
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 5px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.neon-text {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+}
+
+.neon-text-purple {
+    color: var(--neon-purple);
+    text-shadow: 0 0 10px var(--neon-purple);
+}
+
+.neon-text-red {
+    color: var(--neon-red);
+    text-shadow: 0 0 10px var(--neon-red);
+}
+
+/* --- BUTTON STYLES --- */
+button {
+    background: transparent;
+    color: #fff;
+    border: 1px solid var(--neon-blue);
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+button.active {
+    background: var(--neon-blue);
+    color: #000;
+}
+
+.primary-btn {
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 15px;
+    border: 2px solid var(--neon-blue);
+    margin-top: 10px;
+}
+
+.back-btn {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    border-color: #555;
+    color: #888;
+}
+
+/* --- DIFFICULTY SELECTION --- */
+.difficulty-select {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.diff-btn {
+    flex: 1;
+    font-size: 0.8rem;
+}
+
+/* --- LEVEL GRID --- */
+#level-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+/* --- HUD STYLES --- */
+.hud-container {
+    position: absolute;
+    top: 20px;
+    left: 5%;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+
+.hud-stat {
+    font-weight: bold;
+    color: var(--neon-blue);
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.hud-btn {
+    pointer-events: auto;
+    font-size: 0.8rem;
+    padding: 8px 15px;
+}
+
+/* --- MOBILE CONTROLS --- */
+.mobile-hud {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 20px;
+}
+
+.touch-btn {
+    pointer-events: auto;
+    width: 75px;
+    height: 75px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--neon-blue);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jump-btn {
+    width: 100px;
+    border-radius: 40px;
+    border-color: var(--neon-purple);
+    color: var(--neon-purple);
+}
+
+/* --- INSTRUCTIONS BODY --- */
+.instructions-body {
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.key-color-blue {
+    color: var(--neon-blue);
+    font-weight: bold;
+}
+
+.key-color-purple {
+    color: var(--neon-purple);
+    font-weight: bold;
+}
+
+.key-color-red {
+    color: var(--neon-red);
+    font-weight: bold;
+}
+
+.neon-hr {
+    border: 0;
+    border-top: 1px solid var(--grid-color);
+    margin: 15px 0;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .screen {
+        padding: 20px;
+        min-width: 280px;
+    }
+
+    #level-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #mobile-controls {
+        display: flex !important;
+    }
+
+    /* Shows on small screens */
+}
+
+@media (min-width: 601px) {
+    #mobile-controls {
+        display: none !important;
+    }
+
+    /* Hides on Desktop */
+}
+
+.progress-container {
+    width: 200px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--neon-blue);
+    margin-top: 5px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+    transition: width 0.1s linear;
+}
